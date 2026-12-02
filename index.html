@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vercel – mobile 9:16 replica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--fg:#ededed;--mut:#a1a1a1;--line:#242424;--card:#0a0a0a;--pill:#1c1c1c;--pur:#bf7af0;--grn:#62c073;--blu:#52a8ff;--sans:Geist,-apple-system,"Helvetica Neue",Arial,sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:#141414;display:grid;place-items:center;font-family:var(--sans);color:var(--fg)}
+.phone{width:min(100vw,calc(100dvh*9/16));aspect-ratio:9/16;background:var(--bg);position:relative;overflow:hidden;display:flex;flex-direction:column;border-radius:28px;border:1px solid var(--line)}
+@media(max-width:520px){.phone{width:100vw;height:100dvh;aspect-ratio:auto;border:0;border-radius:0}}
+header{padding:env(safe-area-inset-top,0px) 20px 0;flex:none}
+.bar{height:52px;display:flex;align-items:center;justify-content:space-between;font-size:15px;gap:8px}
+.bar button,.sub button{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:6px}
+.crumb{flex:1;display:flex;gap:10px;color:var(--mut)}.crumb b{color:var(--fg);font-weight:500}
+.sub{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -20px;padding:10px 20px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;font-size:14px;color:var(--mut)}
+.sub button{white-space:nowrap;border-radius:6px;padding:6px 12px}.sub .on{background:var(--pill);color:var(--fg)}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;padding:0 20px 120px;scrollbar-width:none}
+main{display:none}main.on{display:block}
+section{padding:32px 0}
+h1,h2,h3,p{margin:0}
+h1{font-size:36px;line-height:1.1;letter-spacing:-.035em;font-weight:600}
+h2{font-size:30px;line-height:1.15;letter-spacing:-.03em;font-weight:600;margin-bottom:12px}
+h3{font-size:15px;font-weight:600;margin-bottom:6px}
+p,.mut{color:var(--mut);font-size:15px;line-height:1.5}
+p b{color:var(--fg);font-weight:500}
+.ctr{text-align:center}.ctr .btns{justify-content:center}
+.tag{display:inline-block;border:2px solid var(--fg);border-radius:999px;padding:0 .3em;font-size:.72em;vertical-align:.12em;letter-spacing:.02em;margin:0 .08em}
+.btns{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.btn{border-radius:999px;padding:10px 18px;font-size:14px;font-weight:500;background:var(--fg);color:#000;border:1px solid var(--fg);font-family:inherit;cursor:pointer}
+.btn.g{background:var(--pill);color:var(--fg);border-color:var(--line)}
+.card{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:16px;margin:14px 0}
+.card h3{display:flex;gap:8px;align-items:center}
+.code{border:1px solid var(--line);border-radius:8px;background:var(--card);margin:20px 0;overflow:hidden}
+.tabs{display:flex;gap:16px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mut);overflow-x:auto;scrollbar-width:none}
+.tabs span{white-space:nowrap;cursor:pointer;padding-bottom:2px}.tabs .on{color:var(--fg);border-bottom:1px solid var(--fg)}
+pre{margin:0;padding:14px;font:12px/1.65 var(--mono);overflow-x:auto;color:#d4d4d4;scrollbar-width:none}
+.k{color:var(--pur)}.s{color:var(--grn)}.c{color:#6b6b6b}
+.term{font:12px var(--mono)}.term .hd{display:flex;justify-content:space-between;color:var(--mut);padding:10px 14px;border-bottom:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}
+.chip{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--mut)}
+.logos{display:flex;gap:26px;align-items:center;justify-content:center;font-weight:600;font-size:20px;margin:26px 0;opacity:.95;flex-wrap:wrap}
+.big{font:500 120px/1 var(--mono);text-align:center;letter-spacing:-.08em;margin:30px 0 6px}
+.free{background:var(--fg);color:#000;font-size:11px;font-weight:600;padding:2px 8px;border-radius:3px;margin-left:12px}
+table{width:100%;border-collapse:collapse;font-size:13px;color:var(--mut)}th{text-align:left;font-weight:400;padding:10px 0;border-bottom:1px solid var(--line)}
+ul.l{list-style:none;padding:0;margin:14px 0}ul.l li{padding:12px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:14px}
+ul.l li span{color:var(--mut)}
+.step{margin:22px 0}.step i{font:normal 13px var(--mono);color:var(--mut);display:block;margin-bottom:8px}.step h3{font-size:20px;font-weight:500;margin-bottom:8px}
+details{border-top:1px solid var(--line);padding:16px 0;font-size:16px}details summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
+details summary::-webkit-details-marker{display:none}details summary:after{content:"\2304";color:var(--mut)}details[open] summary:after{content:"\2303"}details p{margin-top:10px}
+.quote{font-size:22px;line-height:1.3;letter-spacing:-.02em;margin-top:30px}.quote small{display:block;font-size:13px;color:var(--mut);margin-top:14px;letter-spacing:0;line-height:1.5}
+.bars{display:flex;gap:10px;height:150px;margin:18px 0}.bars div{flex:1;background:#141414;position:relative}.bars b{position:absolute;left:30%;width:40%;height:22px;border:1px solid var(--blu);background:#0b2a55;border-radius:3px;font:11px var(--mono);color:#9cc9ff;text-align:center;line-height:20px}
+.ba{border:1px solid var(--line);border-radius:8px;padding:14px;margin:18px 0;font:12px var(--mono);color:var(--mut)}.ba .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.ba .g2 span{border:1px solid var(--line);border-radius:6px;padding:12px;text-align:center}
+.news{list-style:none;padding:0;margin:0}.news li{display:flex;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}.news time{color:var(--mut);white-space:nowrap}.news a{color:var(--fg);text-decoration:underline;text-decoration-color:#555}
+svg{display:block;margin:20px auto;max-width:100%}
+.foot{display:grid;grid-template-columns:1fr 1fr;gap:26px 14px;padding:30px 0;font-size:13px}.foot h4{margin:0 0 12px;font-size:13px;font-weight:500}.foot a{display:block;color:var(--mut);margin-bottom:9px;text-decoration:none}
+.new{font-size:10px;background:var(--pill);border:1px solid var(--line);border-radius:999px;padding:1px 6px;margin-left:6px;color:var(--fg)}
+.helpful{display:flex;gap:12px;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-size:13px;color:var(--mut);width:max-content;margin:30px auto}
+.url{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#1c1c1ccc;backdrop-filter:blur(14px);border-radius:999px;padding:8px 22px;font-size:13px;z-index:3}
+.menu{position:absolute;inset:0;background:#000;z-index:5;padding:calc(env(safe-area-inset-top,0px) + 70px) 20px 20px;display:none}.menu.on{display:block}
+.menu a{display:flex;justify-content:space-between;padding:18px 0;border-bottom:1px solid var(--line);font-size:22px;letter-spacing:-.02em;color:var(--fg);text-decoration:none}.menu a span{color:var(--mut);font-size:13px;align-self:center}
+.menu+header,header{position:relative;z-index:6}
+:focus-visible{outline:2px solid var(--blu);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="phone">
+<nav class="menu" id="menu" aria-label="Pages">
+<a href="#gw">AI Gateway <span>video 1</span></a>
+<a href="#pf">AI on Vercel <span>video 2</span></a>
+<a href="#sdk">AI SDK <span>video 3</span></a>
+<a href="#docs">Docs <span>video 4</span></a>
+</nav>
+<header>
+<div class="bar"><span style="font-size:20px">&#9650;</span><div class="crumb" id="crumb" hidden><span>/</span><b>Docs</b><span>&hellip;</span></div><button id="burger" aria-label="Menu" aria-expanded="false"><svg width="20" height="12" viewBox="0 0 20 12" style="margin:0"><path d="M1 1h18M1 11h18" stroke="#ededed" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
+<div class="sub" id="sub"><button class="on">Overview</button><button>Models</button><button>Leaderboards</button><button>Docs</button></div>
+</header>
+<div class="scroll" id="scroll">
+
+<main id="gw">
+<section style="padding-top:60px"><h1>The AI <span class="tag">GATEWAY</span><br>for developers</h1>
+<p style="margin-top:22px">400+ models at provider speed with near-zero overhead. One endpoint, no markup. Text, image, video, audio, realtime, retrieval, decisions, and tools.</p>
+<div class="btns"><button class="btn">Get API key</button><button class="btn g">Read the docs</button></div>
+<div class="code"><div class="tabs" data-t="gw"><span class="on">API</span><span>Claude Code</span><span>Codex</span><span>Hermes</span><span>Com…</span></div>
+<pre><span class="k">import</span> { streamText } <span class="k">from</span> <span class="s">'ai'</span>;
+
+<span class="k">const</span> result = streamText({
+  model: <span class="s">'anthropic/claude-sonnet-5'</span>,
+  prompt: <span class="s">'Why is the sky blue?'</span>,
+});</pre></div>
+<div class="chips"><span class="chip">SpaceXAI</span><span class="chip">OpenAI</span><span class="chip">Anthropic</span><span class="chip">Gemini</span><span class="chip">OSS</span><span class="chip">And More ↗</span></div>
+<div class="logos"><span>Cline</span><span style="letter-spacing:.1em;font-family:var(--mono)">COMMAND CODE</span></div></section>
+<section><div class="big">0%</div><p class="ctr">No markup on tokens</p>
+<div class="card" style="margin-top:30px"><h3>Beam 1.0 Contributor <span class="free">Free</span></h3><p>Reflection</p></div>
+<div class="card"><h3>Nemotron 3.5 Lightning <span class="free">Free</span></h3><p>NVIDIA</p></div>
+<table><tr><th>Model</th><th>Promotion</th></tr></table></section>
+<section><svg id="radial" width="300" height="240" viewBox="0 0 300 240" aria-hidden="true"></svg>
+<p><b>One endpoint, 400+ models.</b> Unified billing and observability across your entire AI stack, with text, image, video, audio, realtime, retrieval, decision, and tool models.</p>
+<ul class="l"><li>OpenAI Chat Completions <span>›</span></li><li>OpenAI Responses <span>›</span></li><li>Anthropic Messages <span>›</span></li><li>Open Responses <span>›</span></li></ul>
+<p style="margin-top:20px"><b>Seamless migration.</b> Point your existing OpenAI or Anthropic SDK at AI Gateway. Same calls, no rewrites.</p>
+<p style="margin-top:14px"><b>Bring your own keys.</b> Use your own provider keys with no platform fee.</p></section>
+<section><h2>Take control</h2><p>Manage usage across teams with budgets, quotas, and full request visibility.</p>
+<div class="btns"><button class="btn g">Set controls</button></div>
+<p style="margin-top:20px"><b>Budgets.</b> Cap spend at the team, project, API key, and user level.</p>
+<p style="margin-top:12px"><b>Virtual models.</b> Save a model with its routing, fallbacks, and compliance settings under one ID.</p></section>
+<section><h3 style="font-size:22px;font-weight:500">Video</h3><p>Ship production-ready video across a wide range of models from a single prompt.</p>
+<h3 style="font-size:22px;font-weight:500;margin-top:30px">Realtime</h3><p>Build voice and live multimodal experiences with realtime models through a single endpoint.</p>
+<div class="card term" style="margin-top:24px"><div class="hd" style="margin:-16px -16px 12px"><span>&gt;_ Terminal</span><span>⧉</span></div>npx vercel@latest ai-gateway setup</div>
+<div class="card"><h3>✳ Claude Code ›</h3><p>Anthropic’s coding agent. Route it through AI Gateway’s Anthropic-compatible endpoint, then switch between Claude models mid-session.</p></div>
+<div class="card"><h3>◎ OpenAI Codex ›</h3><p>OpenAI’s coding agent. Route it through AI Gateway’s Responses API so usage joins the rest of your AI spend.</p></div></section>
+<section><h2>Get started</h2><p>This quickstart walks you through making your first text generation request with AI Gateway.</p><div class="btns"><button class="btn g">Read the quickstart</button></div>
+<div class="step"><i>01</i><h3>Set up your project</h3><p>Create a new directory and initialize a Node.js project.</p></div>
+<div class="code" style="margin-top:0"><div class="tabs"><span class="on">Text</span><span>Image</span><span>Video</span><span>Realtime</span><span>Speech</span></div><pre><span class="c">&gt;_ Terminal</span>
+mkdir ai-text-demo
+cd ai-text-demo
+pnpm init</pre></div>
+<div class="step"><i>02</i><h3>Install dependencies</h3></div>
+<p>We offer tokens at list price from the upstream providers with no markup, including when you bring your own keys.</p>
+<div style="margin-top:20px"><details><summary>Is there a free tier?</summary><p>Yes. Some models are free during promotions.</p></details><details><summary>Are there rate limits?</summary><p>Limits depend on your plan and the upstream provider.</p></details><details><summary>What’s the difference between using AI Gateway and going direct to each provider?</summary><p>One key, one bill, automatic fallbacks.</p></details></div></section>
+</main>
+
+<main id="pf">
+<section class="ctr" style="padding-top:150px;padding-bottom:140px"><h1 style="font-size:34px">Build frontier agents and AI apps on Vercel</h1><div class="btns"><button class="btn">Deploy now</button><button class="btn g">Read the docs</button></div>
+<div class="logos" style="margin-top:80px;font-weight:500"><span>Gamma</span><span>Notion</span><span>OpenE…</span></div></section>
+<section><h2>Powered by our agentic infrastructure</h2><p>Our industry-leading primitives deliver frontier capabilities with peak performance.</p>
+<svg id="orbit" width="330" height="190" viewBox="0 0 330 190" aria-hidden="true"></svg>
+<p><b style="color:var(--fg)">AI Gateway.</b> One API for 400+ models with better availability, cost, and latency.</p>
+<div class="btns"><button class="btn">Start now</button><button class="btn g">Read the docs ›</button></div>
+<div class="card term" style="margin-top:30px"><p style="font:13px var(--sans);margin-bottom:10px">Generate a Next.js app to list, search and copy Emojis</p>✓ Sandbox created</div>
+<p><b>Vercel Sandbox.</b> Run untrusted code or an entire agent harness in secure microVMs; Drives provide persistent storage across Sandbox runs.</p>
+<div class="btns"><button class="btn">Start now</button><button class="btn g">Learn more ›</button></div></section>
+<section><h2>Start building at the frontier of AI</h2><p>Launch faster with templates. Accelerate your project with pre-built templates for agents and apps.</p>
+<p style="margin-top:12px"><b>Deploy with simple drag-and-drop.</b> Zip up your project and drag over the triangle to instantly deploy.</p>
+<h2 style="margin-top:50px">Secure every agent and AI app</h2><div class="btns"><button class="btn">Learn more</button></div>
+<ul class="l"><li>Identify <span>Inventory of every team, project, deployment, and agent</span></li><li>Respond <span>Attack Challenge Mode, Custom WAF Rules</span></li><li>Recover <span>Vercel Agent, Instant Rollback, Automatic Failover</span></li></ul></section>
+<section><h2>Agents-as-a-Product</h2><p>Sell the agent itself, not just the tool behind it.</p>
+<div class="quote">“Switching to Vercel transformed our workflow at Leonardo.Ai, cutting build times from 10 minutes to just 2 minutes. Vercel didn’t just speed us up; it changed how we innovate.”<small>Peter Runham<br>Co-Founder &amp; CTO, Leonardo.Ai</small></div>
+<div class="card" style="margin-top:40px;padding:22px"><h2 style="font-size:24px">Build with the AI <span class="tag">SDK</span> today</h2><p>A unified TypeScript SDK for building AI apps with modern streaming, multi-model, and provider-agnostic capabilities.</p>
+<div class="btns"><button class="btn">Read the docs</button><span class="chip" style="font-family:var(--mono)">$ npm i ai</span></div></div></section>
+<section><h2>Get started</h2><p>From LLMs to text2image to a fleet of subagents, start your new project with AI integrations.</p><div class="btns"><button class="btn g">View all templates</button></div>
+<div class="card" style="margin-top:30px"><p style="text-align:right;color:var(--fg)">Summarize the Q3 launch doc</p><h3 style="margin-top:12px">AI Chat with Notion</h3><p>An AI chat app that reads from your Notion workspace through Vercel Connect.</p></div></section>
+<section class="ctr"><h2>Continue your AI journey</h2><div class="btns"><button class="btn g">Get a demo</button><button class="btn">Generate UI with v0.app</button></div></section>
+</main>
+
+<main id="sdk">
+<section style="padding-top:60px"><h1 style="font-size:32px">Build AI apps and agents on Vercel</h1>
+<p style="margin-top:16px">A unified TypeScript SDK for building AI apps with modern streaming, multi-model, and provider-agnostic capabilities.</p>
+<div class="btns"><button class="btn">Read the docs ↗</button><span class="chip" style="font-family:var(--mono)">$ npm i ai ⧉</span></div>
+<div class="code"><div class="tabs"><span class="on">Text</span><span>Image</span><span>Speech</span><span>Transcr.</span><span>Video</span></div>
+<pre><span class="k">import</span> { generateText } <span class="k">from</span> <span class="s">'ai'</span>;
+
+<span class="k">const</span> { text } = <span class="k">await</span> generateText({
+  model: <span class="s">'openai/gpt-6.2-astra'</span>,
+  prompt: <span class="s">'Explain the concept of quantum entanglement.'</span>,
+});</pre></div>
+<ul class="l"><li>Streaming that just works <span></span></li><li>Built-in fallbacks <span></span></li><li>AI Gateway compatible <span></span></li></ul></section>
+<section><h3>AI SDK Core</h3><p>A unified API for generating text, structured objects, tool calls, and building agents with LLMs.</p><h3 style="margin-top:26px">AI SDK UI</h3><p>A set of framework-agnostic hooks for quickly building chat and generative user interface.</p>
+<h2 style="margin-top:50px">Scale with confidence</h2><p>Plug the AI SDK into an entire ecosystem designed for modern AI applications that scale.</p></section>
+<section><h2>Powered by Workflow SDK</h2><p>Workflows bring durability, reliability, and observability to async JavaScript. Build apps and AI Agents that can suspend, resume, and maintain state with ease.</p><div class="btns"><button class="btn g">Get started ↗</button></div>
+<div class="code"><div class="tabs"><span class="on">With Workflow SDK</span><span>Without Workflow SDK</span></div><pre><span class="k">export async function</span> welcome(userId) {
+  <span class="s">"use workflow"</span>;
+  <span class="k">const</span> user = <span class="k">await</span> getUser(userId);
+  <span class="k">const</span> { status } = <span class="k">await</span> sendEmail({
+    to: user.email,
+  });
+}</pre></div></section>
+<section><h2>Deploy and scale</h2><p>You don’t have to configure queues, servers, or storage to get started with Workflow SDK on Vercel. Everything works automatically.</p>
+<div class="ba">Before<div class="g2"><span>Queue</span><span>Telemetry</span><span>Kubernetes</span><span>Database</span></div>After<div class="g2" style="grid-template-columns:1fr"><span style="padding:26px">Vercel Workflows</span></div></div>
+<div class="bars"><div><b style="top:6px">5s</b></div><div><b style="top:48px">5s</b></div><div><b style="top:90px">5s</b></div></div>
+<p><b>Pay for what you use.</b> Only pay for actual execution time, not idle resources.</p></section>
+<section><h2>Get started</h2><p>See Workflow SDK in action with one of our templates.</p><div class="btns"><button class="btn g">All examples</button></div>
+<div class="logos" style="font-family:var(--mono);letter-spacing:.08em;margin-top:60px">opencode</div><p class="ctr" style="font-size:20px;color:var(--fg)">“OpenCode uses AI SDK.”</p><p class="ctr" style="font-size:13px;margin-top:10px">Dax Raad<br>CEO &amp; Founder, OpenCode</p></section>
+<section><h2>Build with the AI <span class="tag">SDK</span> today</h2><div class="btns"><button class="btn g">Read the docs</button></div>
+<div class="card" style="margin-top:30px"><h3>Chatbot Starter Template</h3><p>Learn how to build a full-featured AI chatbot with persistence, multi-modal chat, and more.</p><div class="btns"><span class="chip" style="font-family:var(--mono)">Copy install prompt ⧉</span></div></div>
+<div class="card"><h3>Build a SQL Agent</h3><p>Learn how to build an app that interacts with a PostgreSQL database using natural language.</p><div class="btns"><span class="chip" style="font-family:var(--mono)">Copy install prompt ⧉</span></div></div></section>
+</main>
+
+<main id="docs">
+<section style="padding-top:44px"><h1 style="font-size:32px">Get started with Vercel</h1><p style="margin-top:14px">Deploy your first app, set up your coding agent to build and deploy on Vercel, or call any AI model through AI Gateway.</p>
+<div class="btns"><button class="btn">Get started</button><button class="btn g">Set up your agent</button><button class="btn g">Get AI Gateway key</button></div>
+<div class="tabs" style="padding:0;margin-top:34px;border-top:0"><span class="on">Deploy an app</span><span>Set up your agent</span><span>Call a model</span></div>
+<div class="code" style="margin-top:0"><div class="tabs"><span>&gt;_ terminal</span></div><pre>npm i -g vercel
+vercel login
+vercel</pre></div></section>
+<section style="padding-top:0"><h2 style="font-size:24px">Set up your coding agent</h2><p>Set up the agent you code with, and the platform for the agents you ship. This prompt hands your agent the Vercel agent setup playbook.</p>
+<div class="card term" style="margin-top:20px"><div class="hd" style="margin:-16px -16px 12px"><span>Agent Prompt</span><span>⧉</span></div><span style="font-family:var(--sans);color:var(--mut)">Set up Vercel for me. Fetch https://vercel.com/get-started.md and follow it.</span></div>
+<div class="card"><h3>Vercel Plugin</h3><p>Give your coding agent deployment skills, framework best practices, and slash commands.</p></div>
+<div class="card"><h3>Agent Skills</h3><p>Install skills for any agent that supports them, covering Next.js, Turborepo, and deploying to Vercel.</p></div></section>
+<section><ul class="news"><li><time>Dec 2, 2026</time><span><a>Fish Audio S3 Pro now available on AI Gateway for free</a></span></li><li><time>Dec 2, 2026</time><span><a>SubQ Savant 1.4 now available on AI Gateway</a></span></li><li><time>Dec 1, 2026</time><span><a>Vercel CI now supports public GitHub repositories</a></span></li></ul>
+<p style="margin-top:20px">View the latest Vercel updates from your terminal:</p><div class="card term"><div class="hd" style="margin:-16px -16px 12px"><span>&gt;_ terminal</span><span>⧉</span></div><span class="s">vercel</span> changelog</div></section>
+<section><h2>Routing Middleware</h2><div class="card" style="padding:12px"><p>⚑ Routing Middleware is available on <b>all plans</b></p></div>
+<p><b>Routing Middleware executes code before a request is processed on a site</b>, and is built on top of fluid compute. Based on the request, you can modify the response.</p></section>
+<section><h2 style="font-size:24px">Build with AI</h2>
+<div class="card"><h3>AI Gateway</h3><p>Call 400+ models through one endpoint with the AI SDK, any OpenAI-compatible SDK, or cURL, with budgets, fallbacks, and usage monitoring.</p></div>
+<div class="card"><h3>AI SDK</h3><p>Build chat, agents, and structured output in TypeScript with streaming and tool calling across React, Next.js, Vue, Svelte, and Node.js.</p></div>
+<div class="card"><h3>eve</h3><p>Deploy and run durable backend AI agents built with eve, an open-source, filesystem-first agent framework.</p></div>
+<div class="card"><h3>Sandbox</h3><p>Run untrusted code in secure microVMs.</p></div>
+<div class="card"><h3>BotID</h3><p>Protect sensitive routes from sophisticated bots with an invisible check instead of a CAPTCHA.</p></div>
+<h2 style="font-size:24px;margin-top:34px">Deploy and operate</h2>
+<div class="card"><h3>Deploy from Git</h3><p>Connect GitHub, GitLab, or Bitbucket to deploy on every push, with a preview URL for every branch.</p></div>
+<p style="margin-top:20px">Search the Knowledge Base by keyword and print a guide as Markdown with the Vercel CLI, without logging in or linking a project:</p>
+<div class="card term"><span class="s">vercel</span> kb search "rewrites"<br><span class="s">vercel</span> kb inspect ai-sdk-and-evlog</div>
+<div class="helpful">Was this helpful? <span>☹</span><span>☺</span><span>☻</span></div></section>
+<section class="ctr"><div class="big" style="font:600 46px/1 var(--sans);letter-spacing:-.03em;margin-top:30px">Chat <span class="tag">SDK</span></div>
+<p style="margin-top:20px;color:var(--fg);font-size:18px">A unified TypeScript SDK for building chat bots across Slack, Discord, Linear, WhatsApp, Telegram, GitHub, and more.</p>
+<div class="btns"><button class="btn">Get started</button><button class="btn g">Explore adapters</button></div>
+<div class="logos" style="flex-direction:column;gap:30px;margin-top:70px;font-weight:500;font-size:24px"><span>incident.io</span><span>databricks</span><span>scale</span></div></section>
+</main>
+
+<div class="foot" id="foot"></div>
+</div>
+<div class="url">vercel.com</div>
+</div>
+<script>
+(function(){
+var P={gw:{n:0},pf:{n:1},sdk:{n:2},docs:{n:3}},$=function(i){return document.getElementById(i)};
+var cols=[["Agent Stack",["AI SDK","AI Gateway","Sandbox","Workflows","Connect*","Passport*","eve*"]],["Core Platform",["Build and deploy","Vercel CI*","Fluid Compute","Content Delivery","Observability"]],["Security",["Platform Security","WAF","Bot Management","BotID"]],["Tools",["Vercel Drop","Vercel Agent","Vercel Plugin","Agent Skills","Domains","v0"]],["Frameworks",["eve*","Next.js","Nuxt","SvelteKit","Nitro","Turborepo","Tanstack Start","FastAPI"]],["SDKs",["Vercel SDK","Workflow SDK","Flags SDK","Chat SDK","Queues SDK","Streamdown"]],["Build",["AI Apps","Web Apps","Marketing Sites","Platforms","Commerce"]],["Learn",["Docs","Blog","Changelog","Knowledge Base","Academy","Articles","Community"]]];
+$("foot").innerHTML=cols.map(function(c){return"<div><h4>"+c[0]+"</h4>"+c[1].map(function(l){var n=l.slice(-1)=="*";return"<a href='#'>"+(n?l.slice(0,-1)+"<span class=new>New</span>":l)+"</a>"}).join("")+"</div>"}).join("");
+var sub={gw:["Overview","Models","Leaderboards","Docs"],pf:null,sdk:null,docs:null};
+function show(){
+ var h=(location.hash||"#gw").slice(1);if(!P[h])h="gw";
+ document.querySelectorAll("main").forEach(function(m){m.classList.toggle("on",m.id==h)});
+ $("sub").style.display=h=="gw"?"flex":"none";$("crumb").hidden=h!="docs";
+ $("menu").classList.remove("on");$("burger").setAttribute("aria-expanded","false");
+ $("scroll").scrollTop=0;
+}
+window.addEventListener("hashchange",show);show();
+$("burger").onclick=function(){var o=$("menu").classList.toggle("on");this.setAttribute("aria-expanded",o)};
+document.querySelectorAll(".tabs").forEach(function(t){t.addEventListener("click",function(e){if(e.target.tagName=="SPAN"){t.querySelectorAll("span").forEach(function(s){s.classList.remove("on")});e.target.classList.add("on")}})});
+document.querySelectorAll("#sub button").forEach(function(b){b.onclick=function(){document.querySelectorAll("#sub button").forEach(function(x){x.classList.remove("on")});b.classList.add("on")}});
+var r="",i,a,x,y;for(i=0;i<28;i++){a=i/28*6.283;x=150+Math.cos(a)*120;y=120+Math.sin(a)*100;r+="<line x1='150' y1='120' x2='"+x+"' y2='"+y+"' stroke='#333'/><circle cx='"+x+"' cy='"+y+"' r='2.5' fill='#ededed'/>"}
+$("radial").innerHTML="<rect x='.5' y='.5' width='299' height='239' rx='4' fill='none' stroke='#242424'/>"+r+"<rect x='110' y='104' width='80' height='32' rx='5' fill='#000' stroke='#ededed'/><text x='150' y='125' fill='#ededed' font-size='13' text-anchor='middle' font-family='sans-serif'>&#9650; /API</text>";
+var o="";[160,120,80].forEach(function(rad){o+="<path d='M"+(165-rad*1.3)+" 175 A "+rad*1.3+" "+rad*1.1+" 0 0 1 "+(165+rad*1.3)+" 175' fill='none' stroke='#2a2a2a'/>"});
+[[48,128],[100,70],[165,28],[230,70],[282,128],[80,100],[250,100]].forEach(function(p){o+="<circle cx='"+p[0]+"' cy='"+p[1]+"' r='9' fill='#000' stroke='#555'/>"});
+$("orbit").innerHTML="<rect x='.5' y='.5' width='329' height='189' rx='4' fill='none' stroke='#242424'/>"+o+"<circle cx='165' cy='160' r='20' fill='#000' stroke='#ededed'/><path d='M165 152l9 16h-18z' fill='#ededed'/>";
+})();
+</script>
+</body>
+</html>
